@@ -1,0 +1,1 @@
+export const CATEGORIAS = ['Ambiental','Animal','Social','Educativa','Cultural','Deportiva']
