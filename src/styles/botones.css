@@ -1,0 +1,76 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark, #1c1917);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #fafaf9;
+}
+
+.boton:focus-visible {
+  outline: 3px solid #99f6e4;
+  outline-offset: 2px;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.boton--primario {
+  color: #fff;
+  background: var(--primary-color, #0f766e);
+  border-color: var(--primary-color, #0f766e);
+}
+
+.boton--primario:hover {
+  background: var(--primary-color, #0f766e);
+  filter: brightness(0.92);
+}
+
+.boton--grande {
+  padding: 12px 22px;
+  font-size: 16px;
+}
+
+.boton--texto {
+  color: var(--text-light, #57534e);
+  background: none;
+  border-color: transparent;
+}
+
+.boton--texto:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.boton--peligro {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.boton--peligro:hover {
+  background: #fef2f2;
+}
+
+.boton--peligro-solido {
+  color: #fff;
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.boton--peligro-solido:hover {
+  background: #991b1b;
+}
