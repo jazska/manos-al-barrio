@@ -122,38 +122,6 @@
   gap: 12px;
 }
 
-.boton {
-  display: inline-block;
-  padding: 12px 20px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.boton--primario {
-  background: var(--primary-color);
-  color: #ffffff;
-}
-
-.boton--primario:hover {
-  background: var(--primary-hover);
-}
-
-.boton--secundario {
-  background: #ffffff;
-  border-color: #e7e5e4;
-  color: var(--text-dark);
-}
-
-.boton--secundario:hover {
-  background: #f5f5f4;
-}
-
 @media (max-width: 960px) {
   .lista-jornadas__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -204,4 +172,18 @@
   .lista-jornadas__vacio {
     padding: 40px 20px;
   }
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 100;
+  padding: 12px 20px;
+  font-size: 15px;
+  color: #fff;
+  background: #1c1917;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+  transform: translateX(-50%);
 }
