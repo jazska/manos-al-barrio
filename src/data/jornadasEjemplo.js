@@ -1,3 +1,18 @@
+// Datos de ejemplo para trabajar esta semana sin backend.
+// Siguen exactamente el formato acordado de una jornada:
+// { id, categoria, titulo, descripcion, comuna, lugar,
+//   fecha: 'YYYY-MM-DD', horaInicio: 'HH:MM', horaFin: 'HH:MM', cupo }
+//
+// - id es texto ('1', no 1): la URL /jornadas/1 entrega el id como texto
+//   (useParams), y MongoDB también usa ids de texto. Así no hay que convertir.
+// - cupo es número: los <input> del formulario devuelven texto, así que
+//   JornadaForm debe convertirlo con Number() antes de guardar.
+// - Hay una jornada por categoría para poder probar los 6 colores.
+//
+// - Las fechas deben ser futuras: la lista solo muestra jornadas de hoy en adelante.
+//
+// Este archivo desaparece cuando conectemos el backend: los datos pasarán a MongoDB.
+
 export const jornadasEjemplo = [
   {
     id: '1',

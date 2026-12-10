@@ -7,7 +7,7 @@ const jornadaSchema = new mongoose.Schema(
         titulo: {type:String, required: true, trim: true, minlength: 5, maxlength: 80},
         descripcion: {type: String, required: true, trim: true, maxlength: 500},
         comuna: {type: String, required:true, trim: true, maxlength: 500},
-        lugar: {type:String, required: true, trim: true, maxlength:120},
+        lugar: {type:String, required: true, trim: true, maxlength:60},
         fecha: {type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/},
         horaInicio:{type:String,required:true,match: /^\d{2}:\d{2}$/},
         horaFin: { type: String, required:true,match: /^\d{2}:\d{2}$/ },

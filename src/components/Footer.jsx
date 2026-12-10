@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import './Footer.css';
 
 // Los enlaces van en un array: si mañana se agrega uno, solo se añade aquí
@@ -15,10 +14,10 @@ function Footer() {
     <footer className="footer">
       <div className="container footer__contenido">
         <div className="footer__marca">
-          <Link to="/" className="footer__logo">
+          <a href="/" className="footer__logo">
             <span className="footer__circulo" aria-hidden="true"></span>
             Manos al Barrio
-          </Link>
+          </a>
           <p className="footer__texto">Proyecto académico · Medellín, {anio}</p>
         </div>
 
@@ -26,7 +25,7 @@ function Footer() {
           <ul className="footer__enlaces">
             {ENLACES.map((enlace) => (
               <li key={enlace.url}>
-                <Link to={enlace.url} className="footer__enlace">{enlace.texto}</Link>
+                <a href={enlace.url} className="footer__enlace">{enlace.texto}</a>
               </li>
             ))}
           </ul>
@@ -36,4 +35,4 @@ function Footer() {
   );
 }
 
-export default Footer;
+export default Footer;

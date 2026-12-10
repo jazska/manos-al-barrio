@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import JornadaCard from './JornadaCard';
 import './ProximasJornadas.css';
 
@@ -67,7 +66,7 @@ function ProximasJornadas() {
           <span className="subtitulo-seccion">PRÓXIMAS JORNADAS</span>
           <h2>Súmate esta semana</h2>
         </div>
-        <Link to="/jornadas" className="link-todas">Ver todas las jornadas →</Link>
+        <a href="#" className="link-todas">Ver todas las jornadas →</a>
       </div>
 
       <div className="jornadas-grid">
@@ -87,4 +86,4 @@ function ProximasJornadas() {
   );
 }
 
-export default ProximasJornadas;
+export default ProximasJornadas;
