@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './JornadaCard.css';
 
 function JornadaCard({ id, categoria, fecha, titulo, horario, comuna, lugar, cupo, className = '' }) {
@@ -34,7 +35,11 @@ function JornadaCard({ id, categoria, fecha, titulo, horario, comuna, lugar, cup
 
       <div className="jornada-card__pie">
         <span className="jornada-card__cupo">Cupo: {cupo} personas</span>
-        <a href={id ? `/jornadas/${id}` : '#'} className="jornada-card__enlace">Ver detalle →</a>
+        {id ? (
+          <Link to={`/jornadas/${id}`} className="jornada-card__enlace">Ver detalle →</Link>
+        ) : (
+          <a href="#" className="jornada-card__enlace">Ver detalle →</a>
+        )}
       </div>
     </article>
   );

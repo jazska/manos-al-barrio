@@ -1,31 +1,26 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import JornadaCard from '../components/JornadaCard';
-import { obtenerJornadas } from '../services/api';
 import { COMUNAS } from '../data/opciones';
 import { formatearFecha, formatearHorario, fechaDeHoy } from '../utils/formato';
 import './JornadasPage.css';
 
-function JornadasPage() {
-  const [jornadas, setJornadas] = useState([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState('');
+function JornadasPage({ items: todas, loading: cargando, error }) {
   const [comuna, setComuna] = useState('');
 
-  useEffect(() => {
-    async function cargarJornadas() {
-      try {
-        const datos = await obtenerJornadas();
-        const hoy = fechaDeHoy();
-        setJornadas(datos.filter((jornada) => jornada.fecha >= hoy));
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setCargando(false);
-      }
-    }
-    cargarJornadas();
-  }, []);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [aviso, setAviso] = useState(location.state?.aviso ?? '');
 
+  useEffect(() => {
+    if (!aviso) return;
+    navigate(location.pathname, { replace: true, state: null });
+    const temporizador = setTimeout(() => setAviso(''), 4000);
+    return () => clearTimeout(temporizador);
+  }, [aviso, location.pathname, navigate]);
+
+  const hoy = fechaDeHoy();
+  const jornadas = todas.filter((jornada) => jornada.fecha >= hoy);
   const ordenadas = [...jornadas].sort(
     (a, b) => a.fecha.localeCompare(b.fecha) || a.horaInicio.localeCompare(b.horaInicio)
   );
@@ -69,7 +64,7 @@ function JornadasPage() {
                 Ver todas las comunas
               </button>
             )}
-            <a href="/jornadas/nueva" className="boton boton--primario">Publicar jornada</a>
+            <Link to="/jornadas/nueva" className="boton boton--primario">Publicar jornada</Link>
           </div>
         </div>
       </>
@@ -105,6 +100,7 @@ function JornadasPage() {
 
   return (
     <section className="container lista-jornadas">
+      {aviso && <div className="toast" role="status">{aviso}</div>}
       <div className="lista-jornadas__cabecera">
         <header className="lista-jornadas__encabezado">
           <h1 className="lista-jornadas__titulo">Jornadas de voluntariado</h1>
