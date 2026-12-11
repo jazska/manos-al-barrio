@@ -1,0 +1,11 @@
+server/src/constantes.js -> "Guarda datos fijos que usan otros archivos, como la lista de categorías (Ambiental, Animal, Social…)"
+server/src/models/jornada.model.js  -> "Define la forma y formato de una jornada"
+server/src/services/jornadas.service.js -> "Es el único que habla con la base de datos: buscar, crear, actualizar, borrar"
+server/src/controllers/jornadas.controller.js -> "Recibe la petición, llama al servicio y decide la respuesta (200, 201, 404…)"
+server/src/routes/jornadas.routes.js -> "Lista las direcciones (GET /api/jornadas, POST, etc.) y las conecta con su controlador"
+
+Recorrido de la peticion:
+"petición → ruta → controlador → servicio → modelo → Atlas"
+"respuesta ←──────── controlador ←─── servicio ←───────┘"
+
+la petición entra por la ruta , la recibe el controlador ,este pide los datos al servicio , que consulta el modelo en Atlas, y la respuesta vuelve porel mismo camino.
