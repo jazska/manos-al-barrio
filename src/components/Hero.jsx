@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Hero.css';
 
 // Las ventajas van en un array; el componente las recorre con map
@@ -21,12 +22,12 @@ function Hero() {
           <br />
 
           <div className="hero__botones">
-            <a href="/jornadas" className="hero__boton hero__boton--primario">
+            <Link to="/jornadas" className="hero__boton hero__boton--primario">
               Ver jornadas
-            </a>
-            <a href="/jornadas/nueva" className="hero__boton hero__boton--secundario">
+            </Link>
+            <Link to="/jornadas/nueva" className="hero__boton hero__boton--secundario">
               Publicar una jornada
-            </a>
+            </Link>
           </div>
           <br />
 
