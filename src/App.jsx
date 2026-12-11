@@ -1,39 +1,55 @@
-import './App.css';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import ComoFunciona from './components/ComoFunciona';
-import TiposJornada from './components/TiposJornada';
-import ProximasJornadas from './components/ProximasJornadas';
-import LlamadoAccion from './components/LlamadoAccion';
-import Footer from './components/Footer';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout';
+import InicioPage from './pages/InicioPage';
 import JornadasPage from './pages/JornadasPage';
+import CrearJornadaPage from './pages/CrearJornadaPage';
+import DetalleJornadaPage from './pages/DetalleJornadaPage';
+import EditarJornadaPage from './pages/EditarJornadaPage';
+import NoEncontradaPage from './pages/NoEncontradaPage';
+import { useCrud } from './hooks/useCrud';
+import './App.css';
+
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api';
 
 function App() {
-  // TEMPORAL, mientras instalamos react-router-dom:
-  // elegimos la página mirando la URL "a mano". window.location.pathname es la
-  // parte de la URL después del dominio: '/' en el inicio, '/jornadas' en la lista.
-  // Los <a href> de la Navbar recargan la página, así que este valor se vuelve
-  // a leer en cada clic. Esto es justo lo que el router hará por nosotros.
-  const ruta = window.location.pathname;
+  const jornadas = useCrud(`${API_URL}/jornadas`);
 
   return (
-    <div className="app-container">
-      <Navbar />
-
-      {ruta === '/jornadas' ? (
-        <JornadasPage />
-      ) : (
-        <>
-          <Hero />
-          <ComoFunciona />
-          <TiposJornada />
-          <ProximasJornadas />
-          <LlamadoAccion />
-        </>
-      )}
-
-      <Footer />
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path='/' element={<InicioPage />} />
+        <Route
+          path='/jornadas'
+          element={
+            <JornadasPage items={jornadas.items} loading={jornadas.loading} error={jornadas.error} />
+          }
+        />
+        <Route path='/jornadas/nueva' element={<CrearJornadaPage onCrear={jornadas.crear} />} />
+        <Route
+          path='/jornadas/:id'
+          element={
+            <DetalleJornadaPage
+              items={jornadas.items}
+              loading={jornadas.loading}
+              error={jornadas.error}
+              onEliminar={jornadas.eliminar}
+            />
+          }
+        />
+        <Route
+          path='/jornadas/:id/editar'
+          element={
+            <EditarJornadaPage
+              items={jornadas.items}
+              loading={jornadas.loading}
+              error={jornadas.error}
+              onActualizar={jornadas.actualizar}
+            />
+          }
+        />
+        <Route path='*' element={<NoEncontradaPage />} />
+      </Route>
+    </Routes>
   );
 }
 
