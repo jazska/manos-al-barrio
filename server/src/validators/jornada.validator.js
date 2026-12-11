@@ -60,7 +60,7 @@ if (!CATEGORIAS.includes(datos.categoria)) errores.categoria = 'Elige una catego
 if (!datos.comuna) errores.comuna = 'Elige una comuna'
 else if (datos.comuna.length > 60) errores.comuna = 'La comuna no es valida'
 
-if (!datos.lugar) errores.lugar = 'El lugar de encuentro es obligatorio'
+if (!datos.lugar.length > 120) errores.lugar = 'El lugar de encuentro es obligatorio'
 else if (datos.lugar.length > 120) errores.lugar = 'El lugar puede tener maximo 120 caracteres'
 
 if (!datos.descripcion) errores.descripcion = 'La descripcion es obligaroria'

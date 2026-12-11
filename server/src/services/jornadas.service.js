@@ -10,7 +10,7 @@ export function listar ({ comuna, categoria} = {}) {
     if (typeof comuna === 'string' && comuna) filtro.comuna = comuna // Si comuna es un string y no está vacío, agregamos al filtro
     if (typeof categoria === 'string' && categoria ) filtro.categoria = categoria // Si categoria es un string y no está vacío, agregamos al filtro
 
-    return Jornada.find(filtro).sort({fecha: 1, horaInicio: 1}) // Buscamos documentos en la colección Jornada que cumplan con el filtro y los ordenamos por fecha y hora de inicio
+    return Jornada.find(filtro).sort({fecha: 1, horInicio: 1}) // Buscamos documentos en la colección Jornada que cumplan con el filtro y los ordenamos por fecha y hora de inicio
     
 
 }

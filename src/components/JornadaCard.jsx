@@ -1,8 +1,12 @@
-import { Link } from 'react-router-dom';
 import './JornadaCard.css';
 
+// Tarjeta de una jornada . La usan la página de inicio
+// tambien se usa en /jornadas.
+
 function JornadaCard({ id, categoria, fecha, titulo, horario, comuna, lugar, cupo, className = '' }) {
+  // 'Ambiental' -> 'jornada-card__badge--ambiental': cada categoría tiene su color en el CSS
   const claseBadge = `jornada-card__badge jornada-card__badge--${categoria.toLowerCase()}`;
+  // ejm. 'Comuna 7 · Robledo' -> 'Comuna 7' 
   const comunaCorta = comuna.split(' · ')[0];
 
   return (
@@ -14,6 +18,7 @@ function JornadaCard({ id, categoria, fecha, titulo, horario, comuna, lugar, cup
 
       <h3 className="jornada-card__titulo">{titulo}</h3>
 
+      {/* Escritorio: una fila por dato. dl/dt/dd es la lista de "nombre: valor" de HTML */}
       <dl className="jornada-card__datos">
         <div className="jornada-card__fila">
           <dt>Horario</dt>
@@ -31,15 +36,12 @@ function JornadaCard({ id, categoria, fecha, titulo, horario, comuna, lugar, cup
         )}
       </dl>
 
+      {/* Celular: los mismos datos en una sola línea (el CSS muestra una u otra) */}
       <p className="jornada-card__resumen">{horario} · {comunaCorta}</p>
 
       <div className="jornada-card__pie">
         <span className="jornada-card__cupo">Cupo: {cupo} personas</span>
-        {id ? (
-          <Link to={`/jornadas/${id}`} className="jornada-card__enlace">Ver detalle →</Link>
-        ) : (
-          <a href="#" className="jornada-card__enlace">Ver detalle →</a>
-        )}
+        <a href={id ? `/jornadas/${id}` : '#'} className="jornada-card__enlace">Ver detalle →</a>
       </div>
     </article>
   );

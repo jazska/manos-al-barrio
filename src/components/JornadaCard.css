@@ -1,3 +1,5 @@
+/* Tarjeta de jornada (Figma: EventCard) */
+
 .jornada-card {
   display: flex;
   flex-direction: column;
@@ -16,12 +18,14 @@
   gap: 8px;
 }
 
+/* ---------- Etiqueta de categoría: un color por cada una ---------- */
 .jornada-card__badge {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
+  /* color por defecto, por si llega una categoría que no está en la lista */
   background: #f5f5f4;
   color: #44403c;
 }
@@ -48,6 +52,7 @@
   color: var(--text-dark);
 }
 
+/* ---------- Datos: Horario, Comuna, Lugar ---------- */
 .jornada-card__datos {
   display: flex;
   flex-direction: column;
@@ -63,7 +68,7 @@
 }
 
 .jornada-card__fila dt {
-  flex: 0 0 56px;
+  flex: 0 0 56px; /* ancho fijo: los valores quedan alineados en columna */
   color: var(--text-light);
 }
 
@@ -75,18 +80,19 @@
 }
 
 .jornada-card__resumen {
-  display: none;
+  display: none; /* solo se ve en celular */
   margin: 0;
   font-size: 13px;
   color: var(--text-light);
 }
 
+/* ---------- Pie: cupo y enlace ---------- */
 .jornada-card__pie {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: auto;
+  margin-top: auto; /* el pie queda abajo aunque las tarjetas tengan alturas distintas */
   padding-top: 14px;
   border-top: 1px solid #e7e5e4;
 }
@@ -109,6 +115,7 @@
   text-decoration: underline;
 }
 
+/* ---------- Celular ---------- */
 @media (max-width: 640px) {
   .jornada-card {
     gap: 10px;
