@@ -15,14 +15,16 @@
 /* ---------- Columna de texto ---------- */
 .hero__texto {/* contenedor de la columna izquierda (texto) */
   flex: 1;                       /* ocupa todo el espacio que deja el panel */
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;       /* evita que los hijos se estiren a todo el ancho */
   gap: 20px;
 }
 
 .hero__eyebrow {/* texto pequeño "Voluntariado en Medellín" */
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -40,7 +42,7 @@
 
 .hero__descripcion {/* texto debajo del título "encuentra jornadas de voluntariado cerca... */
   margin: 0;
-  max-width: 520px;
+  max-width: 604px;
   font-size: 18px;
   line-height: 1.55;
   color: var(--text-light);
@@ -105,8 +107,9 @@
 
 /* ---------- Panel verde ---------- */
 .hero__ilustracion {
+  flex-shrink: 0;                /* el panel mantiene sus 460px aunque el texto sea largo */
   width: 460px;
-  min-height: 400px;             /* le da altura mientras no tiene tarjetas */
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -117,10 +120,10 @@
   background: #ccfbf1;
 }
 
-/* Estilo de las tarjetas que se pondrán dentro del panel (más adelante) */
+/* Tarjetas dentro del panel: sombra e inclinación como en Figma */
 .hero__tarjeta { width: 360px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
-.hero__tarjeta--1 { transform: rotate(3deg); }
-.hero__tarjeta--2 { transform: rotate(-2deg); }
+.hero__tarjeta--1 { transform: rotate(-3deg); }
+.hero__tarjeta--2 { transform: rotate(2deg); }
 
 /* ---------- Tablet y celular ---------- */
 @media (max-width: 900px) {

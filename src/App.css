@@ -1,10 +1,11 @@
 :root {
-  --primary-color: #1A7F72;
-  --primary-hover: #146359;
+  --white: #ffffff;
+  --primary-color: #0f766e;
+  --primary-hover: #115e59;
   --secondary-color: #E8F4F2;
-  --text-dark: #1F2937;
-  --text-light: #6B7280;
-  --bg-color: #F9FAFB;
+  --text-dark: #1c1917;
+  --text-light: #57534e;
+  --bg-color: #fafaf9;
 }
 
 body {
