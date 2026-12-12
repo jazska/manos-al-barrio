@@ -3,6 +3,7 @@ import cors from 'cors'
 import mongoose from 'mongoose'
 import jornadasRouter from './routes/jornadas.routes.js'
 import {logger} from './middlewares/logger.js'
+import {conectarDB} from './db.js'
 
 const app = express() // Creamos una instancia de la aplicación Express
 
@@ -16,6 +17,20 @@ app.use(cors({origin: origenesPermitidos}))
 
 app.use(express.json()) // Middleware para parsear JSON)
 app.use(logger) // Middleware que registra en consola cada petición HTTP que llega al servidor
+
+
+
+// ...
+app.use(logger)
+
+app.use(async (req, res, next) => { // Aseguramos la conexión a Mongo antes de atender cualquier ruta
+    try {
+        await conectarDB()
+        next()
+    } catch (error) {
+        next(error)
+    }
+})
 
 app.get('/api/salud',(req,res) => { // Ruta de prueba para verificar que el servidor funciona
     const conectada = mongoose.connection.readyState === 1 // 1 significa "conectado"
