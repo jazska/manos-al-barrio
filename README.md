@@ -27,13 +27,13 @@ Por qué: el navegador solo deja que el front de Vercel le pida datos al servido
 
 La contraseña actual circuló en un chat, así que la cambias antes de subirla a Render.
 
-1. En Atlas, entra a **Security → Database Access**, busca `jazska_db_user` y pulsa **Edit → Edit Password**.
+1. En Atlas, entra a **Security → Database Access**, busca tu usuario de la base y pulsa **Edit → Edit Password**.
 2. Pulsa **Autogenerate Secure Password**, cópiala y guarda los cambios. Usa una sin símbolos raros (`@`, `:`, `/`, `#`), porque romperían la cadena de conexión.
 3. Entra a **Security → Network Access** y comprueba que existe la entrada `0.0.0.0/0`. Si no está, agrégala con **Add IP Address → Allow Access from Anywhere**.
 4. Arma la cadena de conexión con la contraseña nueva. Tiene la misma forma que `server/.env.example`:
 
 ```text
-mongodb+srv://jazska_db_user:CONTRASENA_NUEVA@<tu-cluster>.mongodb.net/manos_al_barrio?retryWrites=true&w=majority
+mongodb+srv://<usuario>:<contraseña>@<tu-cluster>.mongodb.net/manos_al_barrio?retryWrites=true&w=majority
 ```
 
 5. Pon esa cadena en tu `server/.env` local, corre `npm run dev` dentro de `server` y abre `http://localhost:3000/api/salud` para comprobar que conecta.

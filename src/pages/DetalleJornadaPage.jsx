@@ -8,7 +8,7 @@ import {
 } from '../utils/formato';
 import './DetalleJornadaPage.css';
 
-function DetalleJornadaPage({ items, loading, error, onEliminar }) {
+function DetalleJornadaPage({ items, loading, error, onEliminar, puedeEditar }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const [confirmando, setConfirmando] = useState(false);
@@ -96,12 +96,14 @@ function DetalleJornadaPage({ items, loading, error, onEliminar }) {
             <p className='detalle__hito'>Hito 2: botón Inscribirme</p>
           </div>
 
-          <div className='detalle__acciones'>
-            <Link to={`/jornadas/${jornada.id}/editar`} className='boton'>Editar</Link>
-            <button type='button' className='boton boton--peligro' onClick={() => setConfirmando(true)}>
-              Eliminar
-            </button>
-          </div>
+          {puedeEditar(jornada.id) && ( // Solo quien la publicó desde este navegador ve estos botones
+            <div className='detalle__acciones'>
+              <Link to={`/jornadas/${jornada.id}/editar`} className='boton'>Editar</Link>
+              <button type='button' className='boton boton--peligro' onClick={() => setConfirmando(true)}>
+                Eliminar
+              </button>
+            </div>
+          )}
         </aside>
       </div>
 

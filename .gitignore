@@ -3,3 +3,10 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+# Secretos: nunca al repo
+.env
+.env.*
+!.env.example
+!.env.development
+server/.env

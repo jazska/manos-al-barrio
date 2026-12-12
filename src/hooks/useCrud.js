@@ -1,11 +1,42 @@
 import { useCallback, useEffect, useState } from 'react';
 
+// Guardamos en este navegador el token de edición de cada jornada que la persona publicó.
+const CLAVE_TOKENS = 'mab:tokensEdicion';
+
+function leerTokens() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_TOKENS)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function guardarToken(id, token) {
+  const tokens = leerTokens();
+  tokens[id] = token;
+  localStorage.setItem(CLAVE_TOKENS, JSON.stringify(tokens));
+}
+
+function borrarToken(id) {
+  const tokens = leerTokens();
+  delete tokens[id];
+  localStorage.setItem(CLAVE_TOKENS, JSON.stringify(tokens));
+}
+
+function cabecerasEdicion(id) {
+  const token = leerTokens()[id];
+  return token ? { 'X-Token-Edicion': token } : {};
+}
+
 async function pedir(url, opciones = {}) {
   let respuesta;
   try {
     respuesta = await fetch(url, {
-      headers: opciones.body ? { 'Content-Type': 'application/json' } : undefined,
       ...opciones,
+      headers: {
+        ...(opciones.body ? { 'Content-Type': 'application/json' } : {}),
+        ...opciones.headers,
+      },
     });
   } catch (err) {
     if (err.name === 'AbortError') throw err;
@@ -62,7 +93,8 @@ export function useCrud(url) {
   }
 
   async function crear(datos) {
-    const creada = await pedir(url, { method: 'POST', body: JSON.stringify(datos) });
+    const { tokenEdicion, ...creada } = await pedir(url, { method: 'POST', body: JSON.stringify(datos) });
+    if (tokenEdicion) guardarToken(creada.id, tokenEdicion);
     await refrescar();
     return creada;
   }
@@ -70,6 +102,7 @@ export function useCrud(url) {
   async function actualizar(id, datos) {
     const actualizada = await pedir(`${url}/${encodeURIComponent(id)}`, {
       method: 'PUT',
+      headers: cabecerasEdicion(id),
       body: JSON.stringify(datos),
     });
     await refrescar();
@@ -77,9 +110,15 @@ export function useCrud(url) {
   }
 
   async function eliminar(id) {
-    await pedir(`${url}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    await pedir(`${url}/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: cabecerasEdicion(id),
+    });
+    borrarToken(id);
     refrescar();
   }
 
-  return { items, loading, error, crear, actualizar, eliminar };
+  const puedeEditar = useCallback((id) => Boolean(leerTokens()[id]), []);
+
+  return { items, loading, error, crear, actualizar, eliminar, puedeEditar };
 }

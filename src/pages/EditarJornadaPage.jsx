@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import JornadaForm from '../components/JornadaForm';
 import './FormularioPage.css';
 
-function EditarJornadaPage({ items, loading, error, onActualizar }) {
+function EditarJornadaPage({ items, loading, error, onActualizar, puedeEditar }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const jornada = items.find((j) => j.id === id);
@@ -21,6 +21,15 @@ function EditarJornadaPage({ items, loading, error, onActualizar }) {
       <section className='formulario-pagina'>
         <p role='alert'>{error || 'No encontramos esa jornada. Puede que ya se haya eliminado.'}</p>
         <Link to='/jornadas' className='boton'>Volver a jornadas</Link>
+      </section>
+    );
+  }
+
+  if (!puedeEditar(jornada.id)) {
+    return (
+      <section className='formulario-pagina'>
+        <p role='alert'>Solo quien publicó esta jornada puede editarla.</p>
+        <Link to={`/jornadas/${id}`} className='boton'>Volver a la jornada</Link>
       </section>
     );
   }
