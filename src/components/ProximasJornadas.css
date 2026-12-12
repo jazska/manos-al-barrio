@@ -1,36 +1,79 @@
 .proximas-jornadas {
-  padding: 80px 20px;
+  padding: 64px 0;
+  text-align: left;              /* anula el text-align: center global de App.css */
   background-color: var(--bg-color);
-  max-width: 1200px;
-  margin: 0 auto;
 }
 
-.seccion-header {
+/* Encabezado: títulos a la izquierda, enlace a la derecha */
+.proximas-jornadas__encabezado {
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 40px;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
-.seccion-header h2 {
-  font-size: 1.8rem;
+.proximas-jornadas__titulos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proximas-jornadas__eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+/* h3 global trae márgenes y mayúsculas heredadas: se anulan aquí */
+.proximas-jornadas__titulo {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--text-dark);
 }
 
-.seccion-header a {
+.proximas-jornadas__enlace {
+  font-size: 15px;
+  font-weight: 600;
   color: var(--primary-color);
   text-decoration: none;
-  font-weight: 600;
 }
 
-.seccion-header a:hover {
+.proximas-jornadas__enlace:hover {
   text-decoration: underline;
 }
 
-.jornadas-grid {
+/* Grilla de 3 columnas */
+.proximas-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .proximas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .proximas-jornadas {
+    padding: 40px 0;
+  }
+
+  .proximas-jornadas__titulo {
+    font-size: 26px;
+  }
+
+  .proximas-grid {
+    grid-template-columns: 1fr;
+  }
 }

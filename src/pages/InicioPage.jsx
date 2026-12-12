@@ -2,6 +2,7 @@ import Hero from '../components/Hero';
 import ComoFunciona from '../components/ComoFunciona';
 import TiposJornada from '../components/TiposJornada';
 import ProximasJornadas from '../components/ProximasJornadas';
+import LlamadoAccion from '../components/LlamadoAccion';
 
 function InicioPage() {
   return (
@@ -10,6 +11,7 @@ function InicioPage() {
       <ComoFunciona />
       <TiposJornada />
       <ProximasJornadas />
+      <LlamadoAccion />
     </>
   );
 }
