@@ -35,6 +35,7 @@ function App() {
               loading={jornadas.loading}
               error={jornadas.error}
               onEliminar={jornadas.eliminar}
+              puedeEditar={jornadas.puedeEditar}
             />
           }
         />
@@ -46,6 +47,7 @@ function App() {
               loading={jornadas.loading}
               error={jornadas.error}
               onActualizar={jornadas.actualizar}
+              puedeEditar={jornadas.puedeEditar}
             />
           }
         />
