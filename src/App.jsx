@@ -9,7 +9,9 @@ import NoEncontradaPage from './pages/NoEncontradaPage';
 import { useCrud } from './hooks/useCrud';
 import './App.css';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api';
+const API_URL =
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
 
 function App() {
   const jornadas = useCrud(`${API_URL}/jornadas`);
